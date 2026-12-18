@@ -113,7 +113,12 @@ O módulo 1 termina com três cases feitos com agentes prontos: notas fiscais, n
 | **A Esteira** | A automação de passos fixos. | Aula 02 |
 | **A Tomada Universal** | O MCP. | Aulas 19 a 25 |
 
-**Padrão das aulas animadas:** 5 partes (O que é · Pra que serve · Como funciona · Exemplos · Resumo), com abertura numa cena comum de escritório.
+**Padrão das aulas animadas:** enxuto e prático. São 4 partes (O que é · Como funciona · Na prática · Resumo), com estas regras:
+- **Um bloco por ideia:** desenho grande e um nome de uma a três palavras. A explicação fica na fala de quem ensina, não na tela.
+- **Pelo menos metade das cenas é exemplo:** um pedido real resolvido na tela, do começo ao fim (agenda, e-mail, arquivo, navegador).
+- **Tirinha "na prática":** três quadros, *ele percebe → ele faz → você decide*.
+- **Pergunta para a turma:** quando couber, uma cena mostra o caso, espera e só depois revela a resposta.
+- **Resumo:** uma palavra por cartão.
 
 **Padrão das aulas mão na massa:** o aluno parte de material pronto, conduz a IA para completar e fecha com um **ponto de checagem** que mostra se funcionou. Ninguém precisa escrever código de cabeça. O último minuto é sempre **"na sua rotina"**: como trocar a fila de solicitações pelo processo do aluno.
 
@@ -133,38 +138,32 @@ O aluno termina sabendo o que é um agente, conhecendo quatro que já existem, s
 
 **01 · O que é um agente de IA**
 - **Analogia:** o consultor no telefone × o colega sentado ao seu lado. O primeiro diz como fazer; o segundo vai lá e faz.
-- **Cena:** alguém pergunta ao Cérebro no Pote "em que pé está a solicitação 482?". Ele responde com uma explicação linda de como procurar. O pote ganha corpo e mãos, abre o Arquivo, acha a ficha e volta: "aprovada, prazo na sexta".
-- **Passos:** A IA que só conversa · O que falta: mãos · Agente: recebe um objetivo e usa ferramentas · Ele escolhe os passos · Você continua no comando · O que um agente não é (mágica, funcionário, robô de filme)
+- **Cenas:** O mesmo pedido, no chat e no agente · Cérebro + mãos = agente · **Na prática:** remarcar a reunião com a Ana (vê a agenda, pula o horário ocupado, pede o seu sim) · Na sua rotina: responde, confere, organiza, pesquisa · Enviar, pagar e apagar: só com o seu sim
 - **Frase que fica:** o chat responde; o agente resolve.
 
 **02 · Chat, automação ou agente: quem faz o quê**
 - **Analogia:** trem × táxi. A automação anda no trilho, sempre pelas mesmas estações; o agente recebe o destino e escolhe a rota conforme o trânsito.
-- **Cena:** três faixas. No trilho, solicitações iguais passam iguais e tudo flui, até chegar uma que diz "pode dividir em duas entregas e adiantar a primeira?", e o trem para. O Ajudante lê o pedido e encontra outro caminho. Na terceira faixa, o Cérebro no Pote ajuda a redigir um comunicado.
-- **Passos:** Três jeitos de usar IA e automação · Chat: você pergunta, você faz · Automação: passos fixos, sempre iguais · Agente: o caminho muda a cada caso · O preço de decidir: mais lento, mais caro, menos previsível · Os três juntos
+- **Cenas:** Três jeitos: responde, repete, resolve · O trem no trilho · O táxi que muda a rota · **Na prática:** quem pega cada pedido? · **Pergunta para a turma:** lembrete de segunda, resumo de PDF, cobrança e orçamentos
 - **Frase que fica:** se dá para desenhar todos os passos, use automação; se o caminho muda, pense em agente.
 
 **03 · O ciclo do agente: olhar, decidir, agir, conferir**
 - **Analogia:** procurar a chave de casa. Você olha num lugar, não acha, decide o próximo, olha de novo, e para quando encontra.
-- **Cena:** uma pista circular com quatro estações. O Ajudante dá a primeira volta e não acha a solicitação pelo nome; na segunda procura pelo setor; na terceira encontra e sai da pista. Depois, uma versão sem freio fica rodando para sempre, com um taxímetro subindo.
-- **Passos:** Um pedido, várias voltas · Olhar: o que eu já sei? · Decidir: qual é o próximo passo? · Agir: usar uma ferramenta · Conferir: resolveu? · A hora de parar (terminou, travou ou bateu no limite)
+- **Cenas:** Procurar a chave de casa · O ciclo em quatro estações · **Na prática:** achar o contrato da Alfa em três voltas · Três jeitos de parar: terminou, travou, bateu no limite · Sem limite, ele não para
 - **Frase que fica:** agente é um ciclo com hora de parar.
 
 **04 · As cinco peças de um agente**
 - **Analogia:** o primeiro dia de um funcionário. Ele chega com a cabeça dele e recebe manual, ferramentas, caderno e crachá.
-- **Cena:** o Ajudante é montado numa bancada, peça por peça: cérebro (modelo), manual (instruções), mãos (ferramentas), caderninho (memória) e crachá (limites). A cada peça retirada, um desastre engraçado diferente.
-- **Passos:** Cinco peças, sempre as mesmas · O cérebro: o modelo · O manual: as instruções · As mãos: as ferramentas · O caderninho: a memória · O crachá: os limites · Deu errado? Descubra qual peça falhou
+- **Cenas:** Cinco peças · E se faltar uma peça? · **Na prática:** montar um agente de e-mails, peça por peça, e ver o agente responder a Ana · **Pergunta para a turma:** que peça falhou?
 - **Frase que fica:** agente ruim quase nunca é cérebro ruim: é peça faltando.
 
 **05 · A escada da autonomia: quanto soltar a mão**
 - **Analogia:** ensinar alguém a dirigir: primeiro no banco do passageiro, depois com você do lado, só então sozinho.
-- **Cena:** uma escada de quatro degraus. No 1º, o Ajudante só sugere; no 2º, deixa pronto e você aprova; no 3º, faz e avisa; no 4º, faz sozinho dentro de um limite. Ele tenta pular direto para o último e dispara um e-mail para a empresa inteira.
-- **Passos:** Autonomia não é liga e desliga · Degrau 1: sugere · Degrau 2: prepara, você aprova · Degrau 3: faz e avisa · Degrau 4: faz sozinho, com limite · O degrau depende do estrago possível
+- **Cenas:** Igual ensinar alguém a dirigir · Quatro degraus: sugere, prepara, faz e avisa, sozinho · **Na prática:** responder um cliente nos quatro degraus · E se pular para o topo? · **Pergunta para a turma:** em que degrau você colocaria?
 - **Frase que fica:** autonomia se conquista por tarefa, não por entusiasmo.
 
 **06 · O agente proativo: quando ele dá o primeiro passo**
 - **Analogia:** o colega que espera você pedir × o que chega e diz "o contrato vence em 30 dias, já deixei a renovação rascunhada".
-- **Cena:** dois Ajudantes lado a lado. Um fica parado até alguém chamar. O outro vê o calendário virar, levanta, prepara a pasta da reunião e deixa na mesa antes de você chegar. Depois ele exagera: avisa tudo, o tempo todo, e vira mais uma notificação para ignorar.
-- **Passos:** Esperar o pedido × dar o primeiro passo · Autonomia: até onde ele vai sem perguntar · Proatividade: quem começa · Ele pode começar sozinho e, mesmo assim, pedir aprovação · O que faz ele agir: um objetivo, um horário ou um acontecimento · Um dia com um agente proativo · Proativo demais vira barulho: combine quando avisar
+- **Cenas:** Um espera, o outro começa · O que acorda ele: horário, acontecimento, objetivo · **Na prática, em tirinhas:** o contrato que vence em 30 dias, o voo que mudou e o cliente sem resposta · Proativo demais vira barulho
 - **Situações do dia a dia:**
 
 | Situação | O que o agente percebe | O que ele faz sozinho | Onde você entra |
@@ -190,6 +189,10 @@ Quatro aulas curtas, uma por agente, sempre com o mesmo roteiro de 4 minutos: **
 - **Em uma frase:** você descreve o resultado que quer, e ele planeja, trabalha em etapas e devolve arquivos prontos.
 - **Onde:** computador, web e celular. O modo agente nasceu com o nome **Cowork** e está sendo unido ao chat, então a tela pode variar de conta para conta. Para programação existe o **Claude Code**.
 - **O que mostrar:** organizar uma pasta, transformar recibos em planilha e montar uma apresentação. Conectores ligam e-mail, agenda e outros apps; **skills** ensinam o seu jeito; tarefas agendadas rodam sozinhas.
+- **Extensão do navegador (Claude no Chrome):** um painel ao lado da página. O Claude lê a página aberta, clica, digita e preenche formulários, com os acessos em que você já está. Também trabalha em várias abas, separa e-mails promocionais para você revisar antes de apagar e repete tarefas com hora marcada.
+  - **Demonstração:** preencher um cadastro de fornecedor; você confere e salva.
+  - **Onde ela pergunta:** antes de baixar arquivo, apagar de vez ou digitar dado sensível. Deixe banco, saúde e senhas de fora: uma página pode esconder instruções falsas (aula 40).
+  - **Acesso:** planos pagos, só no Google Chrome do computador.
 - **Autonomia:** modo Manual (pergunta antes de agir) ou Auto (uma verificação automática barra ações arriscadas). Cada ferramenta conectada pode ser liberada, exigir aprovação ou ser bloqueada.
 - **Antes de usar:** o modo agente é dos planos pagos.
 - **Exemplo do dia a dia:** "toda sexta, junte os relatórios desta pasta e monte o resumo da semana".
@@ -203,10 +206,12 @@ Quatro aulas curtas, uma por agente, sempre com o mesmo roteiro de 4 minutos: **
 - **Exemplo do dia a dia:** "quando chegar e-mail de fornecedor com proposta, compare com as anteriores e me mostre a diferença".
 
 **09 · Grok Bot** (xAI)
-- **Em uma frase:** "colegas" de IA, cada um com o próprio computador na nuvem, que trabalham com você e com a equipe.
+- **Em uma frase:** "colegas" de IA, com um computador na nuvem, que trabalham com você e com a equipe.
 - **Onde:** Mac e iPhone, e também dentro do Slack e do Microsoft Teams. Não confundir com o **Grok**, que é o chat.
 - **O que mostrar:** ensinar uma tarefa uma vez, por demonstração; o bot que entra na reunião, escuta e cuida do que ficou combinado; um bot que passa trabalho para outro.
-- **Autonomia:** é o que mais se apresenta como proativo: percebe o que vem pela frente e sugere o que pode assumir. Você escolhe quais ações precisam de um sim, como enviar, gastar, apagar e publicar.
+- **Navegador interno:** o computador na nuvem tem navegador próprio. O bot abre sites e trabalha neles sem ocupar a sua máquina, e você acompanha a tela. **Todos os seus bots usam o mesmo computador:** um login feito para um vale para os outros.
+  - **Demonstração:** comparar o preço de uma cadeira em três lojas. Quando aparece uma verificação do tipo "não sou robô", ele para, você assume e devolve.
+- **Autonomia:** é o que mais se apresenta como proativo: percebe o que vem pela frente e sugere o que pode assumir. Você marca quais ações precisam de um sim, como enviar e apagar. Atenção: segundo a documentação, um cartão salvo no cofre dele é usado sem nova aprovação a cada compra.
 - **Antes de usar:** faz parte dos planos pagos a partir do Premium. Se o bot for entrar numa reunião, avise antes quem participa.
 - **Exemplo do dia a dia:** "participe da reunião de quinta, anote os combinados e me cobre os meus".
 
@@ -214,6 +219,9 @@ Quatro aulas curtas, uma por agente, sempre com o mesmo roteiro de 4 minutos: **
 - **Em uma frase:** um agente pessoal para a vida cotidiana, que cabe no WhatsApp.
 - **Onde:** app para iPhone e Android, muse.ai, WhatsApp, Messenger, Facebook e Instagram. Chegou ao Brasil em **3 de dezembro de 2026**, em português, para maiores de 18 anos. Não confundir com **Muse Spark**, o modelo por trás dele.
 - **O que mostrar:** comparar preços, acompanhar um pedido, organizar uma viagem e conversar por voz.
+- **Navegador interno:** também roda na nuvem, num computador dedicado. Ele abre sites e preenche formulários, você acompanha ao vivo e pode assumir o controle; enquanto você está no comando, ele fica parado.
+  - **Demonstração:** ingresso de cinema. Ele acha a sessão, preenche os dados, e você aprova a compra.
+  - **Limite:** alguns sites bloqueiam agentes; a imprensa relata o caso da Amazon.
 - **Autonomia:** continua trabalhando com o app fechado e chama você quando algo muda. Ações sensíveis, como enviar um e-mail ou fazer uma compra, pedem a sua aprovação.
 - **Antes de usar:** gratuito para a maior parte do uso diário, segundo a Meta, com planos pagos para quem quer mais. É voltado à vida pessoal: antes de ligar dados da empresa, consulte a TI.
 - **Exemplo do dia a dia:** "acompanhe o preço desta passagem e me avise se cair".
@@ -223,13 +231,14 @@ Quatro aulas curtas, uma por agente, sempre com o mesmo roteiro de 4 minutos: **
 | | Claude | ChatGPT | Grok Bot | Muse |
 |---|---|---|---|---|
 | **Quem faz** | Anthropic | OpenAI | xAI | Meta |
+| **Navegador** | Extensão no seu Chrome | Próprio, na nuvem | Próprio, na nuvem | Próprio, na nuvem |
 | **Jeito dele** | Trabalho com arquivos e documentos | Uso geral, do chat à tarefa longa | Colega de equipe | Assistente pessoal |
 | **Onde conversar** | Computador, web, celular | Computador, web, celular | Mac, iPhone, Slack, Teams | App, web, WhatsApp |
 | **Começa sozinho por** | Horário agendado | Horário ou evento | Iniciativa: sugere o que assumir | Acompanhamento: avisa quando algo muda |
 | **Acesso ao modo agente** | Planos pagos | Planos pagos elegíveis | Planos pagos (Premium em diante) | Gratuito, com planos pagos |
 
 - **Como escolher:** onde está a informação do trabalho, o que a empresa autoriza e quanto o plano custa. O método do curso vale para os quatro.
-- **Fontes consultadas em 18/12/2026:** páginas oficiais da [Anthropic](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), da [OpenAI](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), da [xAI](https://grok.com/product/bot) e da [Meta Brasil](https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/).
+- **Fontes consultadas em 18/12/2026:** páginas oficiais da Anthropic ([modo agente](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), [Claude no Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) e [permissões](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide)), da [OpenAI](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), da xAI ([produto](https://grok.com/product/bot), [computador e apps](https://docs.grok.com/grok-bot/computer-and-apps) e [aprovações](https://docs.grok.com/grok-bot/approvals-security-and-privacy)) e da Meta ([Brasil](https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/) e [segurança do Muse](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)). Bloqueio de sites: [Canaltech](https://canaltech.com.br/inteligencia-artificial/muse-chega-ao-brasil-testamos-o-agente-pessoal-de-ia-da-meta/).
 
 **11 · Vendo um agente trabalhar** (mão na massa)
 - **Roteiro:** abrir um dos quatro agentes (o que o aluno já tiver), ligar a agenda em modo leitura e pedir "quais tardes livres eu tenho na semana que vem para uma reunião de uma hora?". Abrir os passos que ele mostrou e marcar em cada um a estação do ciclo da aula 03. Repetir com o conector desligado e comparar.

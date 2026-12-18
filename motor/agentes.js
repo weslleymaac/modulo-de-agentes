@@ -276,20 +276,21 @@ function agente(o){
   S.push(cena(0, 'Quem é: ' + o.nome, (ctx, lt, T) => {
     ajudante(ctx, 600, lt, T, [[0,'idleR','smile'],[.8,'waveL','happy'],[3,'point','happy']], 1, {s:1.2, tunic:o.tunica, cracha:true});
     P.bolha(ctx, 640, 290, 'oi! eu sou o ' + o.nome, sp(lt,.8,2.4,.5), {t:32, seed:2601, cauda:-30});
-    withPop(ctx, 1150, 390, sp(lt,1.5,2.3,.55), () => { card(ctx, 830, 282, 660, 226, {seed:2602, r:24, fill:o.cor, lw:4.2}); text(ctx, 'FEITO POR ' + o.empresa.toUpperCase(), 862, 332, mono(19), C.coral); o.frase.forEach((l,i) => cabe(ctx, l, 862, 388+i*46, mao, 37, 600)); });
+    withPop(ctx, 1150, 390, sp(lt,1.5,2.3,.55), () => { card(ctx, 830, 282, 660, 226, {seed:2602, r:24, fill:o.cor, lw:4.2}); text(ctx, 'FEITO POR ' + o.empresa.toUpperCase(), 862, 332, mono(19), C.coral); o.frase.forEach((l,i) => cabe(ctx, l, 862, 400+i*62, mao, 54, 600)); });
     if (o.naoConfundir) cartao(ctx, 830, 540, 660, 136, 'NÃO CONFUNDA', [o.naoConfundir], sp(lt,2.8,2.3,.55), {fill:C.white, al:'left', t:32, topo:46, gap:48});
   }, {tag:[3.8, o.tagQuem || 'AS MESMAS CINCO PEÇAS, OUTRO JEITO DE TRABALHAR'], sfx:[[.8,'pop'],[1.5,'pop'],[2.8,'pop']]}));
   S.push(cena(1, 'Onde você conversa com ele', (ctx, lt, T) => {
     const n = o.onde.length, w = Math.min(340, 1080/n-16), x0 = 965-(n*(w+16)-16)/2;
     o.onde.forEach(([tp, nm, nt], i) => { const x = x0+i*(w+16)+w/2; P.cai(ctx, lt, .5+i*.5, x, 650, () => { card(ctx, x-w/2, 300, w, 350, {seed:2610+i, r:22, fill:C.white, lw:4}); card(ctx, x-w/2+16, 316, w-32, 188, {seed:2614+i, r:14, fill:CORP[(i+1)%5], lw:3}); aparelho(ctx, tp, x, 410, Math.min(1, (w-50)/200), T, [C.tealSoft,C.amberSoft,C.lavSoft,C.coralSoft][(i+2)%4]); cabe(ctx, nm, x, 556, mono, 21, w-30, C.ink, 'center'); cabe(ctx, nt, x, 606, mao, 30, w-28, C.ink, 'center'); }, 420); });
   }, {tag:[.9+o.onde.length*.5+.8, o.notaOnde], sfx:o.onde.map((_,i) => [.9+i*.5,'thud'])}));
-  S.push(cena(2, o.bem.titulo, o.bem.draw, {frase:o.bem.frase, tag:o.bem.tag, sfx:o.bem.sfx, poses:o.bem.poses}));
+  S.push(cena(2, o.bem.titulo, o.bem.draw, {tag:o.bem.tag, sfx:o.bem.sfx, poses:o.bem.poses}));
+  (o.navegador || []).forEach(c => S.push(c));
   S.push(cena(2, 'Onde ele pede a sua aprovação', (ctx, lt, T) => {
     ajudante(ctx, 540, lt, T, [[0,'idleR','smile'],[.7,'give','o'],[3,'happy','happy']], 1, {tunic:o.tunica, cracha:true});
     aprovacao(ctx, 720, 300, 480, o.sim.titulo, o.sim.linhas, sp(lt,.9,2.2,.55), at(lt,2.8,.2), {nao:'agora não', sim:'aprovar'});
     gente(ctx, 1390, lt, T, [[0,'idleR','think'],[2.4,'point','smile'],[3.2,'happy','happy']], -1); if (lt > 2.8) P.marca(ctx, 1200, 300, true, lt-2.8, 26);
     (o.sim.modos || []).forEach(([t,d,cor],i) => withPop(ctx, 960, 606+i*74, sp(lt,3.3+i*.3,2.4,.5), () => { card(ctx, 680, 574+i*74, 580, 62, {seed:2630+i, r:14, fill:cor, lw:3.2}); cabe(ctx, t, 700, 612+i*74, mono, 17, 130); cabe(ctx, d, 838, 614+i*74, mao, 28, 405); }));
-  }, {frase:[4.2, o.sim.frase[0], o.sim.frase[1]], sfx:[[.9,'pop'],[2.8,'click'],[2.9,'ding'],[3.3,'pop'],[3.6,'pop']]}));
+  }, {sfx:[[.9,'pop'],[2.8,'click'],[2.9,'ding'],[3.3,'pop'],[3.6,'pop']]}));
   S.push(cena(3, 'Exemplo · um pedido do dia a dia', (ctx, lt, T) => {
     janela(ctx, 420, 272, 1090, 450, o.nome, o.cor);
     o.exemplo.forEach(([q, s], i) => fala(ctx, 452, 344+i*72, 1026, q, s, sp(lt,.8+i*.85,2.4,.5), T*2));
@@ -302,6 +303,57 @@ function agente(o){
   M.aula({ cenas:S, capitulos:PARTES_AG.map(p => p[0].toUpperCase()+p.slice(1)) });
 }
 
-M.A = { aparelho, agente, VERDE, MENTA, cabe, mao, mono, monoL, serifa, cartao, cena, cabeca, ajudante, anda, gente, manual, maos, caderninho, cracha, PECAS, CORP, peca,
+/* ───── blocos: uma ideia por bloco, quase sem texto ───── */
+/** bloco grande: fundo colorido com desenho e um nome curto embaixo. o: { cor, sub, on, h } */
+function bloco(ctx, x, y, w, h, nome, k, desenho, o = {}){
+  withPop(ctx, x + w/2, y + h/2, k, () => {
+    card(ctx, x, y, w, h, {seed:o.seed || Math.round(x*2 + y), r:24, fill:o.fundo || C.white, lw:o.on ? 6.4 : 4.2, color:o.borda || C.ink});
+    const pe = o.sub ? 116 : nome ? 80 : 18, ah = h - pe - 18;
+    ctx.save(); rr(ctx, x + 18, y + 18, w - 36, ah, 16); ctx.fillStyle = o.cor || C.cream; ctx.fill(); ctx.clip(); desenho(x + w/2, y + 18 + ah/2, y + 18 + ah); ctx.restore();
+    if (nome) cabe(ctx, nome, x + w/2, y + h - pe + 50, serifa, o.t || 36, w - 32, o.corT || C.ink, 'center');
+    if (o.sub) cabe(ctx, o.sub, x + w/2, y + h - 26, mao, 32, w - 32, C.coral, 'center');
+  });
+}
+/** seta grossa entre blocos */
+const seta = (ctx, x0, x1, y, p) => strokeOpen(ctx, [[x0, y],[(x0 + x1)/2, y - 5],[x1, y]], p, {seed:Math.round(x0), lw:7, color:C.coral, arrow:true, head:18});
+/** tirinha "na prática": três quadros grandes ligados por setas. Q: [{ q:quem faz, nome, cor, d(ctx,cx,cy,base,lt,T) }] */
+const PAPEIS = [['ELE PERCEBE', C.amberSoft], ['ELE FAZ', C.tealSoft], ['VOCÊ DECIDE', C.coralSoft]];
+function tirinha(ch, titulo, Q, o = {}){
+  const w = 324, g = 54, x0 = 440, p = o.passo || 1.5;
+  return cena(ch, titulo, (ctx, lt, T) => Q.forEach((q, i) => {
+    const x = x0 + i*(w + g), t0 = .5 + i*p, [quem, cor] = q.q ? [q.q, q.cor || C.cream] : PAPEIS[i];
+    if (i) seta(ctx, x - g + 4, x - 8, 480, at(lt, t0 - .35, .3));
+    bloco(ctx, x, 300, w, 390, q.nome, sp(lt, t0, 2.3, .55), (cx, cy, base) => q.d(ctx, cx, cy, base, lt - t0, T), {cor, seed:2900 + i});
+    withPop(ctx, x + w/2, 296, sp(lt, t0 + .2, 2.4, .5), () => { const tw0 = tw(ctx, quem, mono(19)) + 40; card(ctx, x + w/2 - tw0/2, 274, tw0, 44, {seed:2910 + i, r:14, fill:C.white, lw:3.4}); text(ctx, quem, x + w/2, 303, mono(19), C.coral, 'center'); });
+  }), Object.assign({sfx:Q.map((_, i) => [.5 + i*p, 'pop'])}, o));
+}
+/** navegador: janela com barra de endereço. Devolve a área útil */
+function navegador(ctx, x, y, w, h, site, o = {}){
+  card(ctx, x, y, w, h, {seed:o.seed || 2920, r:18, fill:C.white, lw:4.2});
+  ctx.save(); rr(ctx, x+3, y+3, w-6, 58, 15); ctx.fillStyle = o.cor || C.tealSoft; ctx.fill(); ctx.restore();
+  strokeOpen(ctx, [[x+4,y+62],[x+w/2,y+61],[x+w-4,y+62]], 1, {seed:2921, lw:3});
+  [C.coral, C.amber, C.teal].forEach((c,i) => { ctx.save(); ctx.beginPath(); ctx.arc(x+26+i*22, y+32, 7, 0, 7); ctx.fillStyle=c; ctx.fill(); ctx.lineWidth=2.4; ctx.strokeStyle=C.ink; ctx.stroke(); ctx.restore(); });
+  card(ctx, x+104, y+13, w-130, 38, {seed:2922, r:14, fill:C.white, lw:2.8}); cabe(ctx, site, x+122, y+39, monoL, 18, w-170, C.slate);
+  return {x:x+18, y:y+76, w:w-36, h:h-92};
+}
+/** "redoma": um computador na nuvem com navegador próprio. sites: [[endereço, desenho(ctx,area,T)]] */
+function redoma(ctx, x, y, w, h, lt, T, sites, o = {}){
+  ctx.save(); [[.16,0,.17],[.4,-.05,.22],[.68,-.03,.2],[.88,.02,.15]].forEach(([a,b,r]) => { ctx.beginPath(); ctx.arc(x+w*a, y+h*(.1+b), w*r, 0, 7); ctx.fillStyle='#dfeaf2'; ctx.fill(); }); ctx.restore();
+  card(ctx, x, y, w, h, {seed:2930, r:40, fill:'#dfeaf2', lw:4.4});
+  const n = sites.length, i = Math.min(n-1, Math.max(0, Math.floor((lt-.8)/(o.passo || 1.5)))), q = lt-.8-i*(o.passo || 1.5);
+  const a = navegador(ctx, x+30, y+34, w-60, h-64, sites[i][0], {cor:o.cor, seed:2931});
+  ctx.save(); ctx.beginPath(); ctx.rect(a.x, a.y, a.w, a.h); ctx.clip(); sites[i][1](ctx, a, q, T); ctx.restore();
+  return a;
+}
+/** página de loja: foto do produto, preço e botão */
+const loja = (preco, cor, nome) => (ctx, a, q) => { const cx = a.x+a.w*.27, cy = a.y+a.h*.48; card(ctx, cx-92, cy-88, 184, 176, {seed:2940, r:14, fill:cor, lw:3.6}); ctx.save(); ctx.translate(cx, cy); card(ctx, -42, -56, 84, 62, {seed:2941, r:10, fill:C.white, lw:4}); card(ctx, -50, 6, 100, 22, {seed:2942, r:8, fill:C.white, lw:4}); [-38,38].forEach(v => strokeOpen(ctx, [[v,28],[v,66]], 1, {seed:2943+v, lw:5})); ctx.restore();
+  const tx = a.x+a.w*.53; cabe(ctx, nome, tx, a.y+a.h*.3, mao, 42, a.w*.45); cabe(ctx, preco, tx, a.y+a.h*.3+74, serifa, 58, a.w*.45, C.coral); if (q > .5){ ctx.save(); ctx.beginPath(); ctx.ellipse(tx+tw(ctx, preco, serifa(58))/2, a.y+a.h*.3+55, (tw(ctx, preco, serifa(58))/2+26)*Math.min(1,(q-.5)*4), 44*Math.min(1,(q-.5)*4), 0, 0, 7); ctx.lineWidth=6; ctx.strokeStyle=C.green; ctx.stroke(); ctx.restore(); } };
+/** cursor de mão/seta que clica (k de 0 a 1 mostra a onda do clique) */
+function cursor(ctx, x, y, k = 0, s = 1){
+  if (k > 0 && k < 1){ ctx.save(); ctx.globalAlpha *= 1-k; ctx.beginPath(); ctx.arc(x, y, 10+k*34, 0, 7); ctx.lineWidth=5; ctx.strokeStyle=C.coral; ctx.stroke(); ctx.restore(); }
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.beginPath(); [[0,0],[0,40],[10,31],[18,48],[26,44],[18,28],[31,28]].forEach(([a,b],i) => i ? ctx.lineTo(a,b) : ctx.moveTo(a,b)); ctx.closePath(); ctx.fillStyle=C.white; ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle=C.ink; ctx.lineJoin='round'; ctx.stroke(); ctx.restore();
+}
+
+M.A = { redoma, loja, bloco, seta, tirinha, navegador, cursor, aparelho, agente, VERDE, MENTA, cabe, mao, mono, monoL, serifa, cartao, cena, cabeca, ajudante, anda, gente, manual, maos, caderninho, cracha, PECAS, CORP, peca,
   arquivo, papel, mesa, medidor, calendario, janela, fala, aprovacao, taximetro, EST, pista, escada, estrela, pasta, tabela, cenaFicha };
 })();

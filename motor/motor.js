@@ -474,7 +474,7 @@ function resumo(o){
   S.forEach((s,i) => { trilha.push([s.x, s.y]); if (i < n-1) trilha.push([s.x + gap/2, 690 - (i%2)*24]); });
   trilha.push([1520,660]);
   return {
-    ch: o.ch ?? 4, path:[{t:0,x:200,dir:1}],
+    ch: o.ch ?? 4, path:[{t:0,x:130,dir:1}],
     poses:[[0,'idle','smile'],[.5,'present','o'],[3.3,'happy','happy']],
     sfx:[[.25,'scribble'], ...S.map((_,i)=>[.9+i*.45,'tap']), ...S.map((_,i)=>[1.15+i*.45,'pop']), [3.28,'hop'],[4.1,'hop'],[4.4,'pop'],[4.6,'ding']],
     hop(lt){
@@ -507,6 +507,10 @@ function resumo(o){
         const k = sp(lt, td+.25, 2.4, .5);
         withPop(ctx, s.x, 420, k, () => {
           card(ctx, s.x-cw/2, 250, cw, 165, {seed:210+i});
+          if (!s.b){   // resumo enxuto: uma palavra grande por cartão
+            let z = 50; while (z > 24 && tw(ctx, s.a, F.hand(700,z)) > cw-36) z--;
+            text(ctx, s.t, s.x, 296, F.mono(700, cw < 300 ? 18 : 21), C.coral, 'center'); text(ctx, s.a, s.x, 366, F.hand(700,z), C.ink, 'center'); return;
+          }
           text(ctx, s.t, s.x-cw/2+24, 294, F.mono(700, cw < 300 ? 18 : 20), C.coral);
           text(ctx, s.a, s.x-cw/2+24, 340, F.hand(700,32));
           text(ctx, s.b, s.x-cw/2+24, 378, F.hand(700,32));
@@ -514,7 +518,7 @@ function resumo(o){
         strokeOpen(ctx, [[s.x,420],[s.x-6,450],[s.x,s.y-158]], at(lt,td+.5,.3), {seed:215+i, lw:3, dash:[2,9]});
       });
       if (lt > 3.3){
-        const hx = 200, hy = GY - 360;
+        const hx = 130, hy = GY - 360;
         [3.3, 4.1].forEach((tj,j) => {
           const d = lt - tj - .2; if (d < 0 || d > .9) return;
           const kk = eo(d/.5), a = 1 - at(d,.5,.4);
