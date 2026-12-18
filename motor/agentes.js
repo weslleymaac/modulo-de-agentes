@@ -295,6 +295,7 @@ function agente(o){
     janela(ctx, 420, 272, 1090, 450, o.nome, o.cor);
     o.exemplo.forEach(([q, s], i) => fala(ctx, 452, 344+i*72, 1026, q, s, sp(lt,.8+i*.85,2.4,.5), T*2));
   }, {tag:[1.2+o.exemplo.length*.85, o.tagExemplo], sfx:[[.3,'pop'], ...o.exemplo.map(([q],i) => [.8+i*.85, q === 'passo' ? 'click' : 'pop'])]}));
+  (o.proativo || []).forEach(c => S.push(c));
   S.push(cena(3, 'Antes de usar no trabalho', (ctx, lt, T) => {
     o.antes.forEach(([t, d], i) => { const y = 290+i*142, t0 = .6+i*.9; withPop(ctx, 960, y+60, sp(lt,t0,2.4,.55), () => { card(ctx, 430, y, 1070, 122, {seed:2640+i, r:20, fill:C.white, lw:3.8}); ctx.save(); rr(ctx, 456, y+38, 46, 46, 9); ctx.fillStyle=C.cream; ctx.fill(); ctx.lineWidth=3.6; ctx.strokeStyle=C.ink; ctx.stroke(); ctx.restore(); text(ctx, t, 530, y+48, mono(19), C.coral); cabe(ctx, d, 530, y+94, mao, 35, 940); }); strokeOpen(ctx, [[464,y+60],[476,y+74],[504,y+34]], at(lt,t0+.5,.25), {seed:2644+i, lw:6, color:C.green}); });
   }, {tag:[3.8,'TELAS, PLANOS E PREÇOS MUDAM: CONFIRA NO SITE OFICIAL'], sfx:[[.6,'pop'],[1.1,'scribble'],[1.5,'pop'],[2,'scribble'],[2.4,'pop'],[2.9,'scribble']]}));

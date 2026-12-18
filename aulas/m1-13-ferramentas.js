@@ -1,4 +1,4 @@
-/* Módulo 1 · Aula 14 — Ferramentas: as mãos do agente e as etiquetas */
+/* Módulo 1 · Aula 13 — Ferramentas: as mãos do agente e as etiquetas */
 (() => {
 'use strict';
 const { C, F, GY, clamp, lerp, at, eio, eo, spring, sp, curve, ptAt, strokeOpen, card, withPop, text, tw, words, typeTokens, typed, rr, gear, icon } = Motor;

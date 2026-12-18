@@ -33,7 +33,7 @@ A.agente({ nome:'Grok Bot', l1:'Conhecendo', l2a:'o', l2b:'Grok Bot', empresa:'x
     ], {tag:[5.6,'VOCÊ VÊ A TELA DELE E ENTRA QUANDO PRECISA'], sfx:[[.5,'pop'],[.9,'click'],[1.2,'click'],[2,'thud'],[3.5,'pop'],[5,'ding']]}) ],
   sim:{ titulo:'Posso mandar o lembrete?', linhas:['para: João, no Slack','"falta enviar a planilha"'], modos:[['COM SIM','o que você marcar: enviar, pagar…',C.coralSoft],['SOZINHO','pesquisar, resumir e rascunhar',C.tealSoft]] },
   exemplo:[['voce','participe da reunião de quinta, anote os combinados e me cobre os meus'],['passo','entrou na reunião e avisou quem participava'],['passo','separou 4 combinados: 2 são seus'],['ele','você ficou de enviar o orçamento até sexta'],['ele','já separei o modelo do mês passado: quer começar por ele?']],
-  tagExemplo:'DOS QUATRO, É O QUE MAIS SE APRESENTA COMO PROATIVO',
+  tagExemplo:'NINGUÉM PEDIU O MODELO: ELE SE ADIANTOU',
   antes:[['ACESSOS','os bots dividem logins e cartão salvo: ligue só o necessário'],['PLANO','faz parte dos planos pagos, a partir do Premium'],['EMPRESA','pergunte à TI se ele pode entrar no Slack ou no Teams']],
   itens:[{t:'01 · QUEM FAZ',a:'xAI',b:''},{t:'02 · ONDE',a:'Mac, iPhone,',b:'Slack e Teams'},{t:'03 · FORÇA',a:'equipe e navegador',b:'próprio na nuvem'},{t:'04 · VOCÊ',a:'define o que',b:'precisa de um sim'}],
   proxima:'A SEGUIR → MUSE' });

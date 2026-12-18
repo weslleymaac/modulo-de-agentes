@@ -22,16 +22,15 @@ window.Curso = {
         { titulo: 'ChatGPT', arquivo: 'm1-08-chatgpt.html' },
         { titulo: 'Grok Bot', arquivo: 'm1-09-grok-bot.html' },
         { titulo: 'Muse', arquivo: 'm1-10-muse.html' },
-        { titulo: 'Vendo um agente trabalhar', arquivo: 'm1-11-vendo-um-agente.html' },
         // — Especificar antes de construir —
-        { titulo: 'Que trabalho merece um agente?', arquivo: 'm1-12-que-trabalho-merece.html' },
-        { titulo: 'Instruções: o manual do primeiro dia', arquivo: 'm1-13-instrucoes.html' },
-        { titulo: 'Ferramentas: as mãos do agente', arquivo: 'm1-14-ferramentas.html' },
-        { titulo: 'Contexto: a mesa de trabalho do agente', arquivo: 'm1-15-contexto.html' },
+        { titulo: 'Que trabalho merece um agente?', arquivo: 'm1-11-que-trabalho-merece.html' },
+        { titulo: 'Instruções: o manual do primeiro dia', arquivo: 'm1-12-instrucoes.html' },
+        { titulo: 'Ferramentas: as mãos do agente', arquivo: 'm1-13-ferramentas.html' },
+        { titulo: 'Contexto: a mesa de trabalho do agente', arquivo: 'm1-14-contexto.html' },
         // — Três problemas, três agentes —
-        { titulo: 'Case 1 · Agente organizador de notas fiscais', arquivo: 'm1-16-case-notas-fiscais.html' },
-        { titulo: 'Case 2 · Agente de notícias', arquivo: 'm1-17-case-noticias.html' },
-        { titulo: 'Case 3 · Agente monitor de preços', arquivo: 'm1-18-case-precos.html' },
+        { titulo: 'Case 1 · Agente organizador de notas fiscais', arquivo: 'm1-15-case-notas-fiscais.html' },
+        { titulo: 'Case 2 · Agente de notícias', arquivo: 'm1-16-case-noticias.html' },
+        { titulo: 'Case 3 · Agente monitor de preços', arquivo: 'm1-17-case-precos.html' },
       ],
     },
     {

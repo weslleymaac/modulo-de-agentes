@@ -1,4 +1,4 @@
-/* Módulo 1 · Aula 12 — Que trabalho merece um agente? A triagem do correio */
+/* Módulo 1 · Aula 11 — Que trabalho merece um agente? A triagem do correio */
 (() => {
 'use strict';
 const { C, F, GY, clamp, lerp, at, eio, eo, spring, sp, curve, ptAt, strokeOpen, card, withPop, text, tw, words, typeTokens, typed, rr, gear, icon } = Motor;

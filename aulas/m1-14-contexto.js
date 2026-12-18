@@ -1,4 +1,4 @@
-/* Módulo 1 · Aula 15 — Contexto: a mesa de trabalho do agente */
+/* Módulo 1 · Aula 14 — Contexto: a mesa de trabalho do agente */
 (() => {
 'use strict';
 const { C, F, GY, clamp, lerp, at, eio, eo, spring, sp, curve, ptAt, strokeOpen, card, withPop, text, tw, words, typeTokens, typed, rr, gear, icon } = Motor;

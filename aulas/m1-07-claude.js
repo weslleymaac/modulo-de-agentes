@@ -50,7 +50,23 @@ A.agente({ nome:'Claude', l1:'Conhecendo', l2a:'o', l2b:'Claude', empresa:'Anthr
   sim:{ titulo:'Posso mover 12 arquivos?', linhas:['da pasta Recibos','para pastas por mês'], modos:[['MANUAL','pergunta antes de agir',C.tealSoft],['AUTO','uma verificação barra ação arriscada',C.amberSoft]] },
   exemplo:[['voce','toda sexta, junte os relatórios desta pasta e monte o resumo da semana'],['passo','lendo 6 arquivos em Relatórios'],['passo','comparando com a semana passada'],['ele','resumo pronto! dois números mudaram bastante: quer que eu detalhe?'],['voce','quero, e deixe isso agendado para as 16h']],
   tagExemplo:'TAREFA AGENDADA: ELE COMEÇA SEM VOCÊ CHAMAR',
-  antes:[['PLANO','modo agente e extensão: só nos planos pagos'],['NAVEGADOR','a extensão é para o Google Chrome, no computador'],['EMPRESA','confirme com a TI que dados ele pode ler']],
-  itens:[{t:'01 · QUEM FAZ',a:'Anthropic',b:'(era o Cowork)'},{t:'02 · ONDE',a:'computador, web',b:'e celular'},{t:'03 · FORÇA',a:'arquivos e o',b:'seu navegador'},{t:'04 · VOCÊ',a:'aprova no Manual,',b:'acompanha no Auto'}],
+  proativo:[
+    cena(3, 'Duet: o Claude que chama você', (ctx, lt, T) => {
+      A.bloco(ctx, 440, 280, 520, 430, 'Claude', sp(lt,.4,2.3,.55), (cx, cy, b) => {
+        gente(ctx, cx-120, lt, T, [[0,'idleR','smile'],[1,'point','o'],[2.6,'idleR','smile']], 1, {s:.6, y:b+2}); ajudante(ctx, cx+130, lt, T, [[0,'idleR','smile'],[2,'happy','happy']], -1, {s:.6, y:b+2, tunic:TUN});
+        P.bolha(ctx, cx-110, cy-142, 'me ajuda?', sp(lt,1,2.4,.5), {t:38, seed:3800, cauda:-10});
+      }, {cor:C.cream, sub:'você chama', seed:3801});
+      A.bloco(ctx, 990, 280, 520, 430, 'Duet', sp(lt,2.8,2.3,.55), (cx, cy, b) => {
+        ajudante(ctx, cx-120, lt, T, [[0,'idleR','smile'],[3.4,'waveL','happy'],[5,'point','happy']], 1, {s:.6, y:b+2, tunic:TUN}); gente(ctx, cx+130, lt, T, [[0,'idleR','smile'],[4.4,'happy','happy']], -1, {s:.6, y:b+2});
+        P.bolha(ctx, cx-40, cy-142, 'bom dia! separei 3 coisas', sp(lt,3.5,2.4,.5), {t:38, seed:3802, cauda:-80});
+      }, {cor:C.coralSoft, sub:'ele chama', seed:3803, on:lt > 3.4});
+    }, {tag:[5,'OUTRO APP, COM A MESMA MEMÓRIA'], sfx:[[.4,'pop'],[1,'pop'],[2.8,'pop'],[3.5,'ding']]}),
+    A.tirinha(3, 'Na prática: a manhã com o Duet', [
+      {nome:'reunião às 10h', d:(ctx, cx, cy, b, lt, T) => { ctx.save(); ctx.beginPath(); ctx.arc(cx, cy-6, 94, 0, 7); ctx.fillStyle=C.white; ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle=C.ink; ctx.stroke(); ctx.restore(); for (let i=0;i<12;i++){ const a = i*Math.PI/6; strokeOpen(ctx, [[cx+Math.sin(a)*76,cy-6-Math.cos(a)*76],[cx+Math.sin(a)*84,cy-6-Math.cos(a)*84]], 1, {seed:3805+i, lw:3}); } const h = lerp(-Math.PI*.75, -Math.PI/3, eio(at(lt,.3,.9))), m = lerp(-Math.PI*2, 0, eio(at(lt,.3,.9))); strokeOpen(ctx, [[cx,cy-6],[cx+Math.sin(h)*46,cy-6-Math.cos(h)*46]], 1, {seed:3818, lw:8}); strokeOpen(ctx, [[cx,cy-6],[cx+Math.sin(m)*68,cy-6-Math.cos(m)*68]], 1, {seed:3819, lw:5, color:C.coral}); }},
+      {nome:'deixa pronto', d:(ctx, cx, cy, b, lt) => ['resumo','pendências','e-mail'].forEach((s, i) => withPop(ctx, cx, cy-84+i*82, sp(lt,.3+i*.35,2.4,.5), () => { card(ctx, cx-112, cy-118+i*82, 224, 66, {seed:3810+i, r:14, fill:C.white, lw:3.6}); text(ctx, s, cx-88, cy-72+i*82, mao(40)); P.marca(ctx, cx+84, cy-85+i*82, true, lt-.5-i*.35, 16); }))},
+      {nome:'envia o e-mail', d:(ctx, cx, cy, b, lt) => { const ok = lt > 1.3; P.envelope(ctx, cx-86, cy-104, 172, 112, {seed:3821}); card(ctx, cx-96, cy+50, 192, 66, {seed:3820, r:18, fill:ok ? C.green : C.coral, lw:4}); text(ctx, ok ? 'enviado' : 'enviar', cx, cy+92, mono(25), C.white, 'center'); A.cursor(ctx, lerp(cx+120,cx+72,eio(at(lt,.7,.5))), lerp(cy+146,cy+98,eio(at(lt,.7,.5))), at(lt,1.3,.5), 1.15); }},
+    ], {tag:[5.2,'TRANSFERIR DINHEIRO ELE NÃO FAZ, NEM COM O SEU SIM'], sfx:[[.5,'pop'],[2,'pop'],[2.4,'tap'],[2.8,'tap'],[3.5,'pop'],[4.8,'click']]}) ],
+  antes:[['PLANO','modo agente, extensão e Duet: só nos planos pagos'],['NAVEGADOR','a extensão é para o Google Chrome, no computador'],['EMPRESA','confirme com a TI que dados ele pode ler']],
+  itens:[{t:'01 · QUEM FAZ',a:'Anthropic',b:'(era o Cowork)'},{t:'02 · ONDE',a:'computador, web',b:'e celular'},{t:'03 · FORÇA',a:'arquivos, Chrome',b:'e o Duet proativo'},{t:'04 · VOCÊ',a:'aprova no Manual,',b:'acompanha no Auto'}],
   proxima:'A SEGUIR → CHATGPT' });
 })();

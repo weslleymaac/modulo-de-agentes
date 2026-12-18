@@ -8,10 +8,20 @@ const S = [];
 S.push(Motor.capa({ partes:['o que é','como funciona','na prática','resumo'], l1:'As cinco peças', l2a:'de um', l2b:'agente', linha:'CÉREBRO · MANUAL · MÃOS · CADERNINHO · CRACHÁ' }));
 const NOME = ['cérebro','manual','mãos','caderninho','crachá'];
 
+/* cada peça: o que é e para que serve */
+const EXP = [['o modelo de IA',['entende','e decide']],['as instruções',['diz como','trabalhar']],['as ferramentas',['fazem','a tarefa']],['a memória',['lembra o que','combinou']],['os limites',['diz até onde','ele pode ir']]];
 S.push(cena(0, 'Cinco peças', (ctx, lt, T) => {
-  NOME.forEach((n, i) => bloco(ctx, 440+i*214, 262, 200, 216, n, sp(lt,.4+i*.55,2.4,.5), (cx, cy) => A.peca(ctx, i, cx, cy, .86, T), {cor:A.CORP[i], t:29}));
-  if (lt > 3) withPop(ctx, 965, 620, sp(lt,3.1,2.2,.45), () => ajudante(ctx, 965, lt, T, [[0,'happy','happy']], 1, {s:.8, cracha:true}));
-}, {sfx:[[.4,'pop'],[.95,'pop'],[1.5,'pop'],[2.05,'pop'],[2.6,'pop'],[3.1,'ding']]}));
+  EXP.forEach(([oque, faz], i) => { const x = 440+i*214, cx = x+100, t0 = .5+i*1.5;
+    withPop(ctx, cx, 480, sp(lt,t0,2.4,.55), () => {
+      card(ctx, x, 250, 200, 466, {seed:3180+i, r:24, fill:C.white, lw:4.2});
+      ctx.save(); rr(ctx, x+14, 264, 172, 140, 16); ctx.fillStyle=A.CORP[i]; ctx.fill(); ctx.clip(); A.peca(ctx, i, cx, 334, i === 4 ? .9 : 1, T); ctx.restore();
+      cabe(ctx, NOME[i], cx, 448, serifa, 36, 182, C.ink, 'center');
+      const a = at(lt,t0+.35,.3), b = at(lt,t0+.75,.3);
+      text(ctx, 'O QUE É', cx, 488, mono(15), C.coral, 'center', a); cabe(ctx, oque, cx, 526, mao, 36, 182, C.ink, 'center', a);
+      strokeOpen(ctx, [[x+26,550],[cx,551],[x+174,550]], b, {seed:3185+i, lw:2.6, color:'#cfc6ba'});
+      text(ctx, 'FUNÇÃO', cx, 586, mono(15), C.coral, 'center', b); faz.forEach((l, k) => cabe(ctx, l, cx, 628+k*42, mao, 40, 182, C.ink, 'center', b));
+    }); });
+}, {sfx:EXP.flatMap((_, i) => [[.5+i*1.5,'pop'],[1.25+i*1.5,'tap']])}));
 
 /* desastres */
 S.push(cena(1, 'E se faltar uma peça?', (ctx, lt, T) => {

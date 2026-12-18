@@ -1,4 +1,4 @@
-/* Módulo 1 · Aula 13 — Instruções: "cuida disso aí" × o manual do primeiro dia */
+/* Módulo 1 · Aula 12 — Instruções: "cuida disso aí" × o manual do primeiro dia */
 (() => {
 'use strict';
 const { C, F, GY, clamp, lerp, at, eio, eo, spring, sp, curve, ptAt, strokeOpen, card, withPop, text, tw, words, typeTokens, typed, rr, gear, icon } = Motor;
